@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Любимой маме ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(145deg,#fff5f7,#f9dce7,#fff0f4);
+ font-family:Georgia,serif;color:#754858;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;overflow-x:hidden;
+}
+.card{
+ width:100%;max-width:440px;background:#fffaf9;
+ border:1px solid #f0cbd8;border-radius:25px;
+ padding:35px 24px;text-align:center;
+ box-shadow:0 15px 50px #bd789233;
+ position:relative;z-index:2;
+}
+.top{font:11px Arial;letter-spacing:3px;color:#b47c90}
+h1{font-size:38px;font-weight:normal;color:#b36582;margin:18px 0 10px}
+.bigflower{font-size:65px;animation:sway 3s infinite ease-in-out}
+@keyframes sway{50%{transform:rotate(9deg) scale(1.08)}}
+.line{width:65px;height:1px;background:#d9a1b3;margin:20px auto}
+p{font-size:16px;line-height:1.85}
+button{
+ border:0;border-radius:30px;background:#bd7892;color:white;
+ padding:15px 23px;font-size:15px;cursor:pointer;
+ margin-top:17px;box-shadow:0 5px 15px #bd789244;
+}
+button:hover{background:#a85f7d}
+.letter{display:none;animation:show 1s ease}
+.letter.open{display:block}
+@keyframes show{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.signature{font-style:italic;font-size:23px;color:#b36582;margin-top:24px}
+.heart{font-size:24px}
+.petal{
+ position:fixed;top:-30px;z-index:1;pointer-events:none;
+ animation:fall linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(600deg);opacity:.2}
+}
+.footer{font:12px Arial;color:#b78a9b;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="top">С ЛЮБОВЬЮ ДЛЯ САМОГО ДОРОГОГО ЧЕЛОВЕКА</div>
+ <div class="bigflower">💐</div>
+ <h1>Любимой маме</h1>
+ <div class="line"></div>
+ <p>Ты — самое тёплое и дорогое, что есть в моей жизни.</p>
+ <p>Я приготовил для тебя кое-что особенное...</p>
+ <button id="open">Открыть моё поздравление 💌</button>
+ <div class="letter" id="letter">
+  <div class="line"></div>
+  <p>Мамочка, спасибо тебе за всё, что ты для меня делаешь. За твою заботу, терпение, поддержку и бесконечную любовь.</p>
+  <p>Я очень хочу, чтобы ты всегда была счастлива, чаще улыбалась, никогда не забывала о себе и знала, как сильно ты мне дорога.</p>
+  <p>Ты не только замечательная мама, но и невероятно сильный и добрый человек. Я горжусь тобой и очень ценю всё, что ты делаешь, в том числе твою непростую работу.</p>
+  <p>Пусть каждый день приносит тебе радость, приятные моменты и поводы для улыбки. Желаю тебе здоровья, счастья и исполнения самых заветных желаний!</p>
+  <div class="signature">Твой сын, Эмир ❤️</div>
+  <div class="heart">🌷🌸🌷</div>
+ </div>
+ <div class="footer">Маленькая открытка с большой любовью ❤️</div>
+</div>
+<script>
+const openButton=document.getElementById('open');
+const letter=document.getElementById('letter');
+let opened=false;
+function petals(){
+ const symbols=['🌸','🌷','💗','✨','🌺'];
+ for(let i=0;i<35;i++){
+  const p=document.createElement('span');
+  p.className='petal';
+  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(4+Math.random()*5)+'s';
+  p.style.animationDelay=Math.random()*2+'s';
+  p.style.fontSize=(15+Math.random()*17)+'px';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),11000);
+ }
+}
+openButton.addEventListener('click',()=>{
+ if(!opened){
+  opened=true;
+  letter.classList.add('open');
+  openButton.textContent='Ты у меня самая лучшая! ❤️';
+  petals();
+ }
+});
+</script>
+</body>
+</html>
